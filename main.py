@@ -6,7 +6,7 @@ from langchain_openai import OpenAIEmbeddings, ChatOpenAI
 from langchain_pinecone import PineconeVectorStore
 from langchain.chains.combine_documents import create_stuff_documents_chain
 from langchain.chains.retrieval import create_retrieval_chain
-from langchain_core.runnables import RunnablePassThrough
+from langchain_core.runnables import RunnablePassthrough
 
 
 load_dotenv()
@@ -49,9 +49,9 @@ if __name__ == "__main__":
   custom_rag_prompt = PromptTemplate(template=template)
 
   rag_chain = (
-    {"context": vectorStore.as_retriever() | format_docs, "question": RunnablePassThrough()},
-    custom_rag_prompt,
-    llm
+    {"context": vectorStore.as_retriever() | format_docs, "question": RunnablePassthrough()}
+    | custom_rag_prompt
+    | llm
   )
 
   res = rag_chain.invoke(query)
